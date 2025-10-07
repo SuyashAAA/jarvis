@@ -1,0 +1,70 @@
+:root {
+  --bg: #0b1020;
+  --panel: #131a2b;
+  --text: #e6ecff;
+  --muted: #9fb0d6;
+  --accent: #6c8dff;
+  --user: #1e2a4a;
+  --bot: #17223a;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+header, footer {
+  background: var(--panel);
+  padding: 12px 16px;
+  border-bottom: 1px solid #253252;
+}
+footer { border-top: 1px solid #253252; border-bottom: none; color: var(--muted); }
+
+main { padding: 12px; max-width: 900px; margin: 0 auto; width: 100%; }
+
+.messages {
+  height: calc(100vh - 180px);
+  overflow: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #0e1528;
+  border: 1px solid #253252;
+  border-radius: 10px;
+}
+
+.msg { padding: 10px 12px; border-radius: 10px; max-width: 85%; white-space: pre-wrap; }
+.msg.user { align-self: flex-end; background: var(--user); }
+.msg.bot { align-self: flex-start; background: var(--bot); }
+.msg.pending { opacity: 0.7; font-style: italic; }
+
+.input-row { display: flex; gap: 8px; margin-top: 12px; }
+.input-row input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #253252;
+  background: #0e1528;
+  color: var(--text);
+}
+.input-row button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid #253252;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+.input-row button:hover { filter: brightness(1.05); }
+
